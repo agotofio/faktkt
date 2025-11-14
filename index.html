@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Електронний Дневник</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+header { background: linear-gradient(90deg,#7B1FA2,#4CAF50); color:white; padding:15px; text-align:center; }
+nav { background:#333; display:flex; justify-content:center; flex-wrap:wrap; }
+nav a { color:white; padding:10px 15px; text-decoration:none; cursor:pointer; }
+nav a:hover { background:#555; }
+.section { display:none; padding:20px; }
+.visible { display:block; }
+input, select, button { padding:8px; margin:5px 0; }
+table { border-collapse: collapse; width:100%; margin-top:10px; }
+table, th, td { border:1px solid #333; }
+th, td { padding:8px; text-align:center; }
+@media (max-width:600px) { nav { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Електронний Дневник</h1>
+<p>Фаховий колледж транспорту та комп’ютерних технологій</p>
+</header>
+
+<nav>
+<a onclick="showSection('home')">Головна</a>
+<a onclick="showSection('student')">Студент</a>
+<a onclick="showSection('teacher')">Викладач</a>
+<a onclick="showSection('admin')">Адмін</a>
+<a onclick="showSection('journal')">Журнал</a>
+<a onclick="showSection('timetable')">Розклад</a>
+<a onclick="showSection('assignments')">ДЗ</a>
+</nav>
+
+<div id="home" class="section visible">
+<h2>Головна</h2>
+<p>Ласкаво просимо в електронний дневник!</p>
+<button onclick="login()">Увійти</button>
+</div>
+
+<div id="student" class="section">
+<h2>Профіль студента</h2>
+<p>Ім'я студента: <span id="student-name"></span></p>
+<table>
+<tr><th>Предмет</th><th>Оцінка</th></tr>
+<tr><td>Математика</td><td>9</td></tr>
+<tr><td>Фізика</td><td>8</td></tr>
+<tr><td>Інформатика</td><td>10</td></tr>
+</table>
+</div>
+
+<div id="teacher" class="section">
+<h2>Кабінет викладача</h2>
+<p>Можливість додавати оцінки (локально)</p>
+<label>Студент: <input type="text" id="teacher-student-name"></label><br>
+<label>Предмет: <input type="text" id="teacher-subject"></label><br>
+<label>Оцінка: <input type="number" id="teacher-grade"></label><br>
+<button onclick="addGrade()">Додати оцінку</button>
+</div>
+
+<div id="admin" class="section">
+<h2>Адмінка</h2>
+<p>Керування групами (локально)</p>
+<label>Назва групи: <input type="text" id="admin-group"></label>
+<button onclick="addGroup()">Додати групу</button>
+<ul id="group-list"></ul>
+</div>
+
+<div id="journal" class="section">
+<h2>Журнал оцінок</h2>
+<table>
+<tr><th>Студент</th><th>Предмет</th><th>Оцінка</th></tr>
+<tr><td>Іваненко</td><td>Математика</td><td>9</td></tr>
+<tr><td>Петренко</td><td>Фізика</td><td>8</td></tr>
+<tr><td>Сидоренко</td><td>Інформатика</td><td>10</td></tr>
+</table>
+</div>
+
+<div id="timetable" class="section">
+<h2>Розклад</h2>
+<table>
+<tr><th>День</th><th>Предмет</th></tr>
+<tr><td>Понеділок</td><td>Математика</td></tr>
+<tr><td>Вівторок</td><td>Фізика</td></tr>
+<tr><td>Середа</td><td>Інформатика</td></tr>
+<tr><td>Четвер</td><td>Інформатика</td></tr>
+<tr><td>П'ятниця</td><td>Фізика</td></tr>
+</table>
+</div>
+
+<div id="assignments" class="section">
+<h2>Домашні завдання</h2>
+<ul>
+<li>Математика: задача №5</li>
+<li>Фізика: лабораторна №2</li>
+<li>Інформатика: програмування на C++</li>
+</ul>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+}
+
+function login() {
+  let role = prompt('Виберіть роль: student, teacher, admin, parent', 'student');
+  let name = prompt('Введіть ім\'я');
+  localStorage.setItem('role', role);
+  localStorage.setItem('name', name);
+  alert('Успішний вхід як ' + role);
+  if(role==='student') {
+    document.getElementById('student-name').textContent = name;
+    showSection('student');
+  } else if(role==='teacher') {
+    showSection('teacher');
+  } else if(role==='admin') {
+    showSection('admin');
+  } else {
+    showSection('home');
+  }
+}
+
+function addGrade() {
+  let s = document.getElementById('teacher-student-name').value;
+  let subj = document.
+getElementById('teacher-subject').value;
+  let grade = document.getElementById('teacher-grade').value;
+  if(s && subj && grade) {
+    alert('Додано оцінку: ' + grade + ' для ' + s + ' з ' + subj);
+  } else {
+    alert('Введіть усі дані!');
+  }
+}
+
+function addGroup() {
+  let g = document.getElementById('admin-group').value;
+  if(g) {
+    let li = document.createElement('li');
+    li.textContent = g;
+    document.getElementById('group-list').appendChild(li);
+    document.getElementById('admin-group').value='';
+  } else {
+    alert('Введіть назву групи!');
+  }
+}
+</script>
+
+</body>
+</html>
